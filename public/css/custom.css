@@ -4,15 +4,15 @@
    Theme Name:          ______________________________
    ============================================================ */
 
+/*   --- Google Fonts Import (optional) ---
+Pumunta sa https://fonts.google.com, pumili ng font,
+   i-copy ang @import link, i-paste dito.
 
-  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+   Halimbawa:*/
+   @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
 
-  /* 
-    Know site color - ColorZilla 
-    Know site font- WhatFont
-    Know site CSS - CSS Peeper
-    Know site spacing - Pesticide
-  */
+
+
 
 
 /* ----------------------------------------------------------------
@@ -24,17 +24,18 @@
    ---------------------------------------------------------------- */
 
 :root {
-  --color-header:       #009688;   /* Header at navigation bar */
-  --color-accent:       #00BCD4;   /* "Post a Job" button at mga highlight */
-  --color-page-bg:      #f3f3f3;   /* Background ng buong page */
-  --color-card-bg:      #f3f3f3;   /* Background ng mga card/box */
-  --color-heading:      #212121;   /* Kulay ng mga title at heading */
-  --color-body-text:    #757575;   /* Regular na body text */
-  --color-link:         #fff;   /* Mga clickable na links */
-  --color-tag-bg:       #fff;   /* Background ng mga tag/badge */
-  --color-tag-text:     #000000;   /* Text ng mga tag/badge */
-  --color-footer:       #009688;   /* Footer background */
-  --showcase-overlay:   rgba(255, 255, 255, 0.5); /* Hero banner overlay
+  --color-header:       #009494;   /* Header at navigation bar */
+  --color-accent:       #FF8243;   /* "Post a Job" button at mga highlight */
+  --color-accent-border: #FF8243;   /* Border ng mga accent elements */
+  --color-page-bg:      #FCE883;   /* Background ng buong page */
+  --color-card-bg:      #ffffff;   /* Background ng mga card/box */
+  --color-heading:      #fafafa;   /* Kulay ng mga title at heading */
+  --color-body-text:    #333333;   /* Regular na body text */
+  --color-link:         #009494;   /* Mga clickable na links */
+  --color-tag-bg:       #FFC0CB;   /* Background ng mga tag/badge */
+  --color-tag-text:     #333333;   /* Text ng mga tag/badge */
+  --color-footer:       #009494;   /* Footer background */
+  --showcase-overlay:   rgba(0, 148, 148, 0.4); /* Hero banner overlay
                                                0.0 = transparent
                                                0.9 = halos itim */
 }
@@ -55,8 +56,8 @@
    ---------------------------------------------------------------- */
 
 :root {
-  --font-heading: 'Oswald', sans-serif;      /* Para sa mga title at heading */
-  --font-body:    'Raleway', sans-serif;   /* Para sa regular na text */
+  --font-heading: 'Helvetica Neue', Helvetica, Arial, sans-serif;      /* Para sa mga title at heading */
+  --font-body:    'Helvetica Neue', Helvetica, Arial, sans-serif;   /* Para sa regular na text */
 }
 
 
@@ -77,8 +78,8 @@
    ---------------------------------------------------------------- */
 
 :root {
-  --border-radius: 8px;
-  --card-shadow:   0 2px 8px rgba(0, 0, 0, 0.08);
+  --border-radius: 0px;
+  --card-shadow:   none; /* 0.8 opacity = mahinang shadow hangang .20 */
 }
 
 
@@ -176,7 +177,7 @@ footer,
    ADVANCED ZONE — Para sa gustong mag-explore pa!
    ----------------------------------------------------------------
    Alisin ang /* at */ para i-activate ang isang rule.
-   ---------------------------------------------------------------- */
+   /* ---------------------------------------------------------------- */ */
 
 /* Hover effect sa mga link */
 /* a:hover {
@@ -193,3 +194,11 @@ footer,
 /* Kulay ng success badge */
 /* .bg-green-100 { background-color: #d1fae5 !important; }
    .text-green-800 { color: #065f46 !important; } */
+
+/* Fix navigation/header text visibility */
+header, header h1, header a {
+  color: #FCE883 !important; /* Tropical yellow para makita sa teal na header */
+}
+header a.bg-yellow-500 {
+  color: #333333 !important; /* Dark text for the orange button */
+}

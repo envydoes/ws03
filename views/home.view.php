@@ -1,18 +1,14 @@
 <?php 
 
-loadPartial ('head');
-loadPartial ('navbar');
-loadPartial ('showcase');
-loadPartial ('topbanner');
-loadPartial ('bottombanner');
+    loadPartial('head');
 
-?>
-
-    <!-- Nav -->
+    loadPartial('navbar');
     
-    <!-- Showcase -->
+    loadPartial('showcase'); 
 
-    <!-- Top Banner -->
+    loadPartial('topbanner'); 
+    
+?>
 
     <!-- Job Listings -->
     <section>
@@ -198,16 +194,12 @@ loadPartial ('bottombanner');
             </div>
           </div>
         </div>
-        <a href="listings.html" class="block text-xl text-center">
+        <a href="listings" class="block text-xl text-center">
           <i class="fa fa-arrow-alt-circle-right"></i>
           Show All Jobs
         </a>
       </section>
-
-       <!-- Bottom Banner -->
-      
-<?php
-
-loadPartial('footer')
-
-?>
+    <?php loadPartial('bottombanner'); ?>
+     <?php loadPartial('footer'); ?>  
+     
+ 
