@@ -1,5 +1,3 @@
 <?php
-
 loadView('listings/create');
-
 ?>

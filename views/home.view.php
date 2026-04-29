@@ -1,13 +1,8 @@
 <?php 
-
     loadPartial('head');
-
     loadPartial('navbar');
-    
     loadPartial('showcase'); 
-
-    loadPartial('topbanner'); 
-    
+    loadPartial('topbanner');
 ?>
 
     <!-- Job Listings -->

@@ -1,0 +1,21 @@
+CREATE DATABASE IF NOT EXISTS ws03;
+USE ws03;
+
+CREATE TABLE jobs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    salary VARCHAR(50),
+    location VARCHAR(255),
+    tags VARCHAR(255),
+    job_type ENUM('Local', 'Remote') DEFAULT 'Local',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO jobs (title, description, salary, location, tags, job_type) VALUES
+('Software Engineer', 'We are seeking a skilled software engineer to develop high-quality software solutions.', '$80,000', 'New York', 'Development, Coding', 'Local'),
+('Marketing Specialist', 'We are looking for a Marketing Specialist to create and manage marketing campaigns.', '$70,000', 'San Francisco', 'Marketing, Advertising', 'Remote'),
+('Web Developer', 'Join our team as a Web Developer and create amazing web applications.', '$75,000', 'Los Angeles', 'Web Development, Programming', 'Local'),
+('Data Analyst', 'We are hiring a Data Analyst to analyze and interpret data for insights.', '$65,000', 'Chicago', 'Data Analysis, Statistics', 'Remote'),
+('Graphic Designer', 'Join our creative team as a Graphic Designer and bring ideas to life.', '$60,000', 'Miami', 'Graphic Design, Creative', 'Local'),
+('Data Scientist', 'We are looking for a Data Scientist to analyze complex data and generate insights.', '$90,000', 'Seattle', 'Data Science, Machine Learning', 'Remote');

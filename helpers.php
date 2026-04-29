@@ -1,6 +1,6 @@
 <?php
     function basePath(string $path): string {
-        return BASE_PATH . '/' . $path;
+        return __DIR__ . '/' . ltrim($path, '/\\');
     } 
     /** 
      *load a view
@@ -26,6 +26,10 @@
             echo "Partial not found: " . $name;
         }
     }
-
+    function inspect($value) {
+        echo '<pre>';
+        var_dump($value);
+        echo '</pre>';
+    }
 
 ?>

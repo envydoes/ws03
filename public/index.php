@@ -1,21 +1,27 @@
 <?php 
-    define('BASE_PATH', dirname(__DIR__));
-    require BASE_PATH . '/helpers.php';
+    require '../helpers.php';
     require basePath('Router.php');
+    require basePath('Database.php');
 
+    $config = require basePath('config/db.php');
+
+    $db = new Database($config);
+    
     $router = new Router();
-
+    
     $routes = require basePath('routes.php');
-
-    // Parse the URI and remove query strings, also handle subdirectories if accessed via localhost/ws03
+    
+    // Get standard URI and strip subfolder paths for local development
     $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-    $uri = str_replace('/ws03', '', $uri);
-    // If empty after replacing, make it root
-    if ($uri === '') {
+    $scriptName = dirname($_SERVER['SCRIPT_NAME']);
+    if ($scriptName !== '/' && str_starts_with($uri, $scriptName)) {
+        $uri = substr($uri, strlen($scriptName));
+    }
+    if ($uri === '' || $uri === false) {
         $uri = '/';
     }
-
+    
     $method = $_SERVER['REQUEST_METHOD'];
+    
     $router->route($uri, $method);
-
 ?>
