@@ -1,0 +1,16 @@
+{
+    "name": "madulidjoshua/ws03-php",
+    "description": "Job Seeker Application",
+    "authors": [
+        {
+            "name": "Your Name",
+            "email": "jeroldmadulid@gmail.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Framework\\": "framework/",
+            "App\\": "app/"
+        }
+    }
+}
