@@ -31,6 +31,9 @@ class Authorize
             return false;
         }
 
+        return true;
+    }
+
     /**
      * Check if user is the owner of a listing
      */
@@ -45,3 +48,4 @@ class Authorize
         
         return $user_id === $listing_user_id && $user_id > 0;
     }
+ }

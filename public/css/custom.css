@@ -5,25 +5,33 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
 
 :root {
-  --color-header:     #009494;
-  --color-accent:     #FF8243;
-  --color-page-bg:    #FCE883;
+  --color-header:     #97B3AE;
+  --color-accent:     #F2C3B9;
+  --color-accent-gold: #D4A574;
+  --color-page-bg:    #F0EEEA;
   --color-card-bg:    #ffffff;
-  --color-link:       #009494;
-  --color-footer:     #009494;
-  --showcase-overlay: rgba(0, 148, 148, 0.4);
+  --color-link:       #97B3AE;
+  --color-footer:     #97B3AE;
+  --showcase-overlay: rgba(151, 179, 174, 0.4);
   --border-radius:    8px;
   --card-shadow:      0 2px 8px rgba(0,0,0,0.08);
   --font-main:        'Poppins', 'Helvetica Neue', Arial, sans-serif;
-  --color-heading:    #111111;
+  --color-heading:    #ffffff;
 }
 
-/* ================================================================
-   CRITICAL FIX — CARD TITLES ALWAYS DARK
-   ================================================================ */
+
 h1, h2, h3, h4, h5, h6 {
-  color: #111111 !important;
   font-family: 'Poppins', 'Helvetica Neue', Arial, sans-serif !important;
+}
+
+/* Default heading color (can be overridden by inline styles or classes) */
+h1:not([style*="color"]), 
+h2:not([style*="color"]), 
+h3:not([style*="color"]), 
+h4:not([style*="color"]), 
+h5:not([style*="color"]), 
+h6:not([style*="color"]) {
+  color: #000000 !important;
 }
 
 /* ================================================================
@@ -46,12 +54,69 @@ header {
   background-color: var(--color-header) !important;
 }
 header *, header h1, header a {
-  color: #FCE883 !important;
+  color: #ffffff !important;
   font-family: var(--font-main) !important;
+}
+header i, header i.fa-solid, header i.fa-regular {
+  font-family: "Font Awesome 6 Free", "Font Awesome 6 Pro" !important;
+  font-weight: 900 !important;
+  font-style: normal !important;
+  font-variant: normal !important;
+  text-rendering: auto !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+header a:not(.post-job-btn) {
+  color: #ffffff !important;
+}
+header h1 a {
+  color: #ffffff !important;
+}
+header a:not(.post-job-btn):hover {
+  text-decoration: underline;
+}
+header button {
+  color: #ffffff !important;
 }
 header .bg-yellow-500,
 header a.bg-yellow-500 {
   background-color: var(--color-accent) !important;
+  color: #ffffff !important;
+}
+
+/* Post a Job button in header */
+header .post-job-btn {
+  background-color: var(--color-accent) !important;
+  color: #ffffff !important;
+}
+header .post-job-btn i {
+  color: #ffffff !important;
+  font-family: "Font Awesome 6 Free", "Font Awesome 6 Pro" !important;
+  font-weight: 900 !important;
+  font-style: normal !important;
+  font-variant: normal !important;
+  text-rendering: auto !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+header .post-job-btn:hover {
+  opacity: 0.85;
+}
+
+/* Top Banner Section */
+.top-banner {
+  background-color: var(--color-header) !important;
+}
+
+/* Bottom Banner Section */
+.bottom-banner {
+  background-color: var(--color-header) !important;
+}
+.bottom-banner .post-job-btn {
+  background-color: var(--color-accent) !important;
+  color: #ffffff !important;
+}
+.bottom-banner .post-job-btn i {
+  font-family: "Font Awesome 6 Free", "Font Awesome 6 Pro" !important;
+  font-weight: 900 !important;
   color: #ffffff !important;
 }
 
@@ -67,12 +132,12 @@ header a.bg-yellow-500 {
 }
 .bg-blue-500 h2,
 .bg-blue-500 p {
-  color: #FCE883 !important;
+  color: #000000 !important;
 }
 /* Search button */
 .bg-yellow-500 {
   background-color: var(--color-accent) !important;
-  color: #ffffff !important;
+  color: #000000 !important;
 }
 
 /* ================================================================
@@ -91,6 +156,22 @@ header a.bg-yellow-500 {
   color: #111111 !important;
 }
 
+/* Override heading colors for specific sections */
+.text-white h1,
+.text-white h2,
+.text-white h3,
+.text-white h4,
+.text-white h5,
+.text-white h6,
+h1.text-white,
+h2.text-white,
+h3.text-white,
+h4.text-white,
+h5.text-white,
+h6.text-white {
+  color: #ffffff !important;
+}
+
 /* ================================================================
    JOB LISTING CARDS  — exact selectors from index.view.php
    ================================================================ */
@@ -104,7 +185,7 @@ div.bg-white {
 
 /* ── Job title: h3.text-xl.font-bold.text-gray-900 ── */
 h3.text-xl.font-bold {
-  color: #111111 !important;
+  color: #000000 !important;
   font-family: var(--font-main) !important;
   font-weight: 700 !important;
 }
@@ -112,7 +193,7 @@ h3.text-xl.font-bold {
 /* ── Description: p.text-gray-600 ── */
 p.text-gray-600,
 .text-gray-600 {
-  color: #555555 !important;
+  color: #000000 !important;
 }
 
 /* ── Inner meta box: div.bg-gray-100.p-4.rounded ── */
@@ -125,11 +206,11 @@ div.bg-gray-100 {
 /* meta labels */
 strong.text-gray-800,
 .text-gray-800 {
-  color: #111111 !important;
+  color: #000000 !important;
   font-weight: 700 !important;
 }
 .text-gray-700 {
-  color: #444444 !important;
+  color: #000000 !important;
 }
 
 /* ── "Local" badge: span.bg-blue-500 ── */
@@ -145,7 +226,7 @@ span.bg-blue-500 {
 /* ── Details button: a.bg-indigo-100.text-indigo-700 ── */
 a.bg-indigo-100 {
   background-color: #d6f0f0 !important;
-  color: var(--color-link) !important;
+  color: #000000 !important;
   border-radius: var(--border-radius) !important;
   font-weight: 700 !important;
   text-decoration: none !important;
@@ -157,10 +238,10 @@ a.bg-indigo-100 {
 a.bg-indigo-100:hover,
 a.hover\:bg-indigo-200:hover {
   background-color: #b8e4e4 !important;
-  color: var(--color-link) !important;
+  color: #000000 !important;
 }
 .text-indigo-700 {
-  color: var(--color-link) !important;
+  color: #000000 !important;
 }
 
 /* ================================================================
@@ -247,8 +328,8 @@ a.hover\:bg-indigo-200:hover {
   background: var(--color-header) !important;
   border-radius: var(--border-radius) !important;
 }
-.jb-hire-text h4 { color: #FCE883 !important; }
-.jb-hire-text p  { color: rgba(252,232,131,0.85) !important; }
+.jb-hire-text h4 { color: #ffffff !important; }
+.jb-hire-text p  { color: rgba(255,255,255,0.85) !important; }
 
 /* Post a Job button */
 .jb-btn-post {
@@ -256,12 +337,12 @@ a.hover\:bg-indigo-200:hover {
   color: #ffffff !important;
   border-radius: var(--border-radius) !important;
 }
-.jb-btn-post:hover { background: #e06a2e !important; }
+.jb-btn-post:hover { background: #e8a88f !important; }
 
 /* Footer */
 .jb-footer {
   background: var(--color-header) !important;
-  color: #FCE883 !important;
+  color: #ffffff !important;
 }
 
 /* ================================================================
@@ -270,9 +351,18 @@ a.hover\:bg-indigo-200:hover {
 footer,
 .bg-indigo-900 {
   background-color: var(--color-footer) !important;
+  position: sticky;
+  bottom: 0;
+  width: 100%;
 }
 footer *, footer p, footer a {
-  color: #FCE883 !important;
+  color: #000000 !important;
+}
+footer a {
+  color: var(--color-accent-gold) !important;
+}
+footer a:hover {
+  text-decoration: underline;
 }
 
 /* ================================================================

@@ -13,7 +13,7 @@ class HomeController {
     }
 
     public function index() {
-        $listings = $this->db->Query("SELECT * FROM listings LIMIT 6")->fetchAll();
+        $listings = $this->db->Query("SELECT * FROM listings ORDER BY id DESC")->fetchAll();
 
         loadView('home', [
             'listings' => $listings

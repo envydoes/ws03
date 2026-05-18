@@ -8,7 +8,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 .jb-page {
-    background: #FCE883;
+    background: #F0EEEA;
     min-height: 100vh;
     font-family: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
     padding-bottom: 60px;
@@ -16,7 +16,7 @@
 
 /* ── Teal hero banner ── */
 .jb-hero {
-    background: #009494;
+    background: #97B3AE;
     padding: 28px 20px 30px;
     text-align: center;
     margin-bottom: 20px;
@@ -24,12 +24,12 @@
 .jb-hero h2 {
     font-size: 22px;
     font-weight: 800;
-    color: #FCE883;
+    color: #ffffff;
     margin-bottom: 6px;
 }
 .jb-hero p {
     font-size: 14px;
-    color: rgba(252,232,131,0.85);
+    color: rgba(255,255,255,0.85);
 }
 
 /* ── Wrapper ── */
@@ -130,8 +130,8 @@
 /* Orange badge (Local) */
 .jb-badge {
     display: inline-block;
-    background: #FF8243;
-    color: #fff;
+    background: #F2C3B9;
+    color: #555;
     font-size: 11px;
     font-weight: 700;
     padding: 2px 12px;
@@ -158,7 +158,7 @@
 .jb-details-section h3 {
     font-size: 14px;
     font-weight: 700;
-    color: #009494;
+    color: #97B3AE;
     margin-bottom: 7px;
 }
 .jb-details-section p {
@@ -181,7 +181,7 @@
     margin-bottom: 16px;
 }
 .jb-contact-info strong { color: #111111; }
-.jb-contact-info a { color: #009494; text-decoration: none; }
+.jb-contact-info a { color: #97B3AE; text-decoration: none; }
 .jb-contact-info a:hover { text-decoration: underline; }
 
 /* Apply Now — light teal */
@@ -189,7 +189,7 @@
     display: block;
     width: 100%;
     background: #d6f0f0;
-    color: #009494;
+    color: #97B3AE;
     border: none;
     border-radius: 8px;
     padding: 14px;
@@ -203,7 +203,7 @@
 
 /* ── "Looking to hire?" banner ── */
 .jb-hire-banner {
-    background: #009494;
+    background: #97B3AE;
     border-radius: 8px;
     padding: 22px 18px;
     display: flex;
@@ -215,12 +215,12 @@
 .jb-hire-text h4 {
     font-size: 16px;
     font-weight: 800;
-    color: #FCE883;
+    color: #ffffff;
     margin-bottom: 4px;
 }
 .jb-hire-text p {
     font-size: 13px;
-    color: rgba(252,232,131,0.85);
+    color: rgba(255,255,255,0.85);
     line-height: 1.4;
 }
 
@@ -229,7 +229,7 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    background: #FF8243;
+    background: #F2C3B9;
     color: #fff !important;
     border: none;
     border-radius: 8px;
@@ -242,15 +242,15 @@
     flex-shrink: 0;
     transition: background .15s;
 }
-.jb-btn-post:hover { background: #e06a2e; }
+.jb-btn-post:hover { background: #e8a88f; }
 
 /* ── Footer ── */
 .jb-footer {
-    background: #009494;
+    background: #97B3AE;
     text-align: center;
     padding: 22px 16px;
     font-size: 13px;
-    color: #FCE883;
+    color: #ffffff;
 }
 </style>
 
@@ -264,67 +264,58 @@
 
     <div class="jb-wrap">
 
-        <!-- ── Main listing card ── -->
+        <!-- ── JOB CARD ── -->
         <div class="jb-card">
-            <div class="jb-card-toprow">
-                <a href="/listings" class="jb-back">
-                    <i class="fa fa-arrow-left"></i> Back To Listings
-                </a>
-                <div class="jb-actions">
-                    <?php 
-                    use Framework\Session;
-                    use Framework\Middleware\Authorize;
-                    
-                    $user = Session::get('user');
-                    $authorize = new Authorize();
-                    
-                    if ($authorize->isOwner($listing, $user)): 
-                    ?>
-                    <a href="/listing/<?php echo $listing->id ?? ''; ?>/edit" class="jb-btn-edit">Edit</a>
-                    <form method="POST" action="/listing/<?php echo $listing->id ?? ''; ?>" style="display:inline;" onsubmit="return confirm('Delete this listing?')">
-                        <input type="hidden" name="_method" value="DELETE">
-                        <button type="submit" class="jb-btn-delete">Delete</button>
-                    </form>
-                    <?php endif; ?>
-                </div>
+            <div style="padding: 18px 18px 14px;">
+                <h3 class="jb-title"><?php echo htmlspecialchars($listing->title); ?></h3>
+                <p class="jb-desc"><?php echo htmlspecialchars($listing->description); ?></p>
             </div>
-
-            <div class="jb-title"><?php echo htmlspecialchars($listing->title ?? 'N/A'); ?></div>
-            <div class="jb-desc"><?php echo htmlspecialchars($listing->description ?? 'N/A'); ?></div>
-
-            <div class="jb-meta-box">
-                <div><strong>Salary:</strong> <?php echo formatSalary($listing->salary ?? 'N/A'); ?></div>
-                <div>
-                    <strong>Location:</strong>
-                    <?php echo htmlspecialchars(($listing->city ?? '') . ($listing->state ? ',' . $listing->state : '')); ?>
-                    <span class="jb-badge"><?php echo htmlspecialchars($listing->location_type ?? 'Local'); ?></span>
+            <div style="margin: 0 18px 14px;">
+                <div class="jb-meta-box">
+                    <div><strong>Salary:</strong> <?php echo formatSalary($listing->salary ?? 'N/A'); ?></div>
+                    <div>
+                        <strong>Location:</strong>
+                        <?php echo htmlspecialchars($listing->city ?? 'N/A'); ?><?php echo $listing->state ? ',' . htmlspecialchars($listing->state) : ''; ?>
+                        <span class="jb-badge"><?php echo htmlspecialchars($listing->location_type ?? 'Local'); ?></span>
+                    </div>
+                    <div><strong>Tags:</strong> <?php echo htmlspecialchars($listing->tags ?? 'development, coding, java, python'); ?></div>
                 </div>
-                <div><strong>Tags:</strong> <?php echo htmlspecialchars($listing->tags ?? 'N/A'); ?></div>
             </div>
         </div>
 
-        <!-- ── Job Details card ── -->
-        <div class="jb-details-card" text-black>
+        <!-- ── JOB DETAILS ── -->
+        <div class="jb-details-card">
             <div class="jb-details-header">Job Details</div>
             <div class="jb-details-section">
-                <h3 class="text-black">Job Requirements</h3>
-                <p><?php echo htmlspecialchars($listing->requirements ?? 'N/A'); ?></p>
+                <h3>Requirements</h3>
+                <p><?php echo htmlspecialchars($listing->requirements ?? 'No requirements specified.'); ?></p>
             </div>
             <div class="jb-details-section">
-                <h3 class="text-black">Benefits</h3>
-                <p><?php echo htmlspecialchars($listing->benefits ?? 'N/A'); ?></p>
+                <h3>Benefits</h3>
+                <p><?php echo htmlspecialchars($listing->benefits ?? 'No benefits specified.'); ?></p>
             </div>
         </div>
 
-        <!-- ── Apply area ── -->
+        <!-- ── APPLY ── -->
         <div class="jb-apply-card">
-            <p class="jb-apply-hint">Put "Job Application" as the subject of your email and attach your resume.</p>
-            <div class="jb-contact-info">
-                <div><strong>Email:</strong> <a href="mailto:<?php echo htmlspecialchars($listing->email ?? ''); ?>"><?php echo htmlspecialchars($listing->email ?? 'N/A'); ?></a></div>
-                <div><strong>Phone:</strong> <?php echo htmlspecialchars($listing->phone ?? 'N/A'); ?></div>
-                <div><strong>Address:</strong> <?php echo htmlspecialchars($listing->address ?? 'N/A'); ?></div>
+            <div class="jb-details-header">Contact & Apply</div>
+            <div style="padding: 14px 18px;">
+                <?php if (!empty($listing->contact_email)): ?>
+                <p class="jb-contact-info">
+                    <strong>Email:</strong><br />
+                    <a href="mailto:<?php echo htmlspecialchars($listing->contact_email); ?>">
+                        <?php echo htmlspecialchars($listing->contact_email); ?>
+                    </a>
+                </p>
+                <?php endif; ?>
+                <?php if (!empty($listing->contact_phone)): ?>
+                <p class="jb-contact-info">
+                    <strong>Phone:</strong><br />
+                    <?php echo htmlspecialchars($listing->contact_phone); ?>
+                </p>
+                <?php endif; ?>
+                <p class="jb-apply-hint">Ready to apply? Send your resume and a brief cover letter to the email above.</p>
             </div>
-            <button class="jb-btn-apply">Apply Now</button>
         </div>
 
         <!-- ── Looking to hire? ── -->
@@ -334,7 +325,7 @@
                 <p>Post your job listing now and find the perfect candidate.</p>
             </div>
             <a href="/listings/create" class="jb-btn-post">
-                <i class="fa fa-edit"></i> Post a Job
+                <i class="fa-solid fa-pen"></i> Post a Job
             </a>
         </div>
 

@@ -5,20 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - Prosple</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/custom.css" />
 </head>
 <body class="bg-gray-50 flex flex-col min-h-screen">
     <!-- Navigation Bar -->
-    <header class="bg-blue-900 text-white p-4">
-        <div class="container mx-auto flex justify-between items-center">
-            <h1 class="text-3xl font-semibold">
-                <a href="/listings/create" style="color: white !important;">Prosple</a>
-            </h1>
-            <nav class="space-x-4">
-                <a href="/login" class="hover:underline" style="color: white !important;">Login</a>
-                <a href="/register" class="hover:underline" style="color: white !important;">Register</a>
-            </nav>
-        </div>
-    </header>
+    <?php require basePath('app/views/Partials/navbar.php'); ?>
 
     <!-- Main Content -->
     <main class="flex-grow flex items-center justify-center py-12 px-4">
@@ -127,8 +120,6 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-white text-center py-6 mt-12">
-        <p>Copyright © 2024, All Rights Reserved</p>
-    </footer>
+    <?php require basePath('app/views/Partials/footer.php'); ?>
 </body>
 </html>
